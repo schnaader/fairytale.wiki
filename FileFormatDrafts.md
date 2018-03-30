@@ -15,7 +15,7 @@ When files are compressed by Fairytale, an archive file with extension .ftl **(s
 | Offset to the first structure | 8 bytes           |
 | Compressed block data         | variable           |
 | Directory tree structure      | variable           |
-| Filename structure            | variable           |
+| File structure                | variable           |
 | Codec structure               | variable           |
 | Block segmentation structure  | variable           |
 
@@ -48,9 +48,21 @@ The checksum takes both the first field (structure size) and the data into accou
 
 (to be done)
 
-## Filename structure
+## File structure
 
-(to be done)
+The file structure contains data for one or more files stored in the archive. For each of these files, this format is used:
+
+| Description                  | Length   |
+|------------------------------|----------|
+| Directory ID                 | VLI      |
+| Length of filename           | VLI      |
+| Filename                     | variable |
+| Length of metadata **(std)** | VLI      |
+| File metadata                | variable |
+| Number of blocks             | VLI      |
+| Block 0 ID                   | VLI      |
+|  ...                         |          |
+| Block N ID                   | VLI      |
 
 ## Codec structure
 
