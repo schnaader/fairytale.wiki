@@ -58,11 +58,15 @@ The file structure contains data for one or more files stored in the archive. Fo
 | Length of filename           | VLI      |
 | Filename                     | variable |
 | Length of metadata **(std)** | VLI      |
-| File metadata                | variable |
+| File metadata                | variable **(std)** |
 | Number of blocks             | VLI      |
 | Block 0 ID                   | VLI      |
 |  ...                         |          |
 | Block N ID                   | VLI      |
+
+### File metadata
+
+(to be done)
 
 ## Codec structure
 
