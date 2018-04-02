@@ -3,6 +3,13 @@
 
 _Note: At the moment all of these pages are draft pages, so feel free to add things you think are missing or correct errors. There is a [Gitter chat room](https://gitter.im/encode-ru-Community-Archiver/File_format_discussion) where things can be discussed. Some topics where further discussion might be useful are marked with **(std)** ("subject to discussion")_
 
+Current draft by Márcio Pais: https://files.gitter.im/encode-ru-Community-Archiver/Lobby/cnFl/Fairytale-File-Format.pdf
+
+---------------
+
+Alternative description by Christian Schneider:
+
+
 The length column in the tables below can contain "VLI" which stands for "Variable Length Integer". This data structure is of variable length (1-9 bytes) and encodes a 64 bit integer the following way: The first bit in each byte is a flag. If it is set, there will be more bytes following. If not, this byte is the last one. The other bits of the bytes each encode 7 bits of the integer value. For example, the following VLI: **1**1010101 **0**0110110 encodes the binary value 0110110 1010101 which is 6997 in decimal. Note that the order of the 7 bit "packages" is reversed. The code for encoding VLIs can be found in [fairytale.cpp, method `vliEncode`](https://github.com/schnaader/fairytale/blob/3751e8fdc479a28cbbf96be0aaab4b8a1cfd1018/fairytale.cpp#L11), there's no code that decodes VLIs yet.
 
 # Archive file format
