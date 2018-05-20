@@ -1,5 +1,6 @@
-### Preffered occupations (may not necessarily be the ones actually done):
+### Preferred occupations (may not necessarily be the ones actually done):
 
+**This list is incomplete**
 
 **Márcio Pais**:
 - parsers
