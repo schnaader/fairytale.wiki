@@ -82,3 +82,27 @@ The file structure contains data for one or more files stored in the archive. Fo
 ## Block segmentation structure
 
 (to be done)
+
+# Recovery file format
+
+The recovery file format is intended to protect against different types of corruption. It is intended as a wrapper around the fairytale file format similar to .tar.gz. That way the recovery file format can also be used independently of fairytale. During decompression Fairytale will check for the recovery header, if it is present it will used i/o classes to transparently access the Fairytale file protected inside the recovery format.
+
+## Features
+- protection against flipped bits. May it be single bits or whole hdd-sectors
+- recovery from failed storage media.
+- multi part archives
+- encryption?
+
+## File format
+Data will be split into blocks which should ideally correspond th file system blocks / hdd sectors. 4k may be reasonable. Each block has the following structure:
+- Marker: 2 bytes
+- UUID: 8 bytes
+- Frame ID: VLI (starts with 1, indicator for last block is 0)
+- Recovery parameters. Possibly only present in Blocks 1, 2, 4, 8, 16, ... and 0.
+- Payload data
+- Checksum: 4 bytes CRC32C
+
+It may still be subject to change. The important info for the Fairytale format right now is that it only needs to check the first two bytes to decide on how to read its data. This way the recovery format can be implemented later.
+
+## open questions:
+- How to protect against lost frames as efficiently as possible?
