@@ -10,7 +10,7 @@ Current draft by Márcio Pais: https://files.gitter.im/encode-ru-Community-Archi
 Alternative description by Christian Schneider:
 
 
-The length column in the tables below can contain "VLI" which stands for "Variable Length Integer". This data structure is of variable length (1-9 bytes) and encodes a 64 bit integer the following way: The first bit in each byte is a flag. If it is set, there will be more bytes following. If not, this byte is the last one. The other bits of the bytes each encode 7 bits of the integer value. For example, the following VLI: **1**1010101 **0**0110110 encodes the binary value 0110110 1010101 which is 6997 in decimal. Note that the order of the 7 bit "packages" is reversed. The code for encoding VLIs can be found in [fairytale.cpp, method `vliEncode`](https://github.com/schnaader/fairytale/blob/3751e8fdc479a28cbbf96be0aaab4b8a1cfd1018/fairytale.cpp#L11), there's no code that decodes VLIs yet.
+The length column in the tables below can contain "VLI" which stands for "Variable Length Integer". This data structure is of variable length (1-9 bytes) and encodes a 64 bit integer the following way: The first bit in each byte is a flag. If it is set, there will be more bytes following. If not, this byte is the last one. The other bits of the bytes each encode 7 bits of the integer value. For example, the following VLI: **1**1010101 **0**0110110 encodes the binary value 0110110 1010101 which is 6997 in decimal. Note that the order of the 7 bit "packages" is reversed. The code for encoding and decoding VLIs can be found in [fairytale.cpp, methods `vliEncode` and `vliDecode`](https://github.com/schnaader/fairytale/blob/5458557086d67275fb22ccdccb12dd0efd24fde4/fairytale.cpp#L13).
 
 # Archive file format
 
